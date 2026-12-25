@@ -10,7 +10,7 @@ import Leaderboard from "./Pages/Leaderboard";
 import Profile from "./Pages/Profile";
 import AdminDashboard from "./Pages/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { ToastProvider } from "./context/ToastContext";
+import { ToastProvider } from "./context/ToastProvider";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 function App() {

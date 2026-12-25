@@ -27,10 +27,6 @@ const Navbar = () => {
   const handleLogout = () => {
     setIsDropdownOpen(false);
     
-    // Get user name before clearing storage
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    const userName = user.fullName || user.username || 'there';
-    
     // Clear all stored user data
     localStorage.removeItem('user');
     localStorage.removeItem('token');

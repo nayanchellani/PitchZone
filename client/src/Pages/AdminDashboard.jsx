@@ -40,7 +40,7 @@ const AdminDashboard = () => {
       } else {
         setError(data.message);
       }
-    } catch (error) {
+    } catch {
       setError('Failed to fetch dashboard data');
     } finally {
       setLoading(false);
@@ -64,7 +64,7 @@ const AdminDashboard = () => {
       } else {
         setError(data.message);
       }
-    } catch (error) {
+    } catch {
       setError('Failed to fetch users');
     } finally {
       setLoading(false);
@@ -88,7 +88,7 @@ const AdminDashboard = () => {
       } else {
         setError(data.message);
       }
-    } catch (error) {
+    } catch {
       setError('Failed to fetch pitches');
     } finally {
       setLoading(false);
@@ -115,7 +115,7 @@ const AdminDashboard = () => {
       } else {
         alert(data.message);
       }
-    } catch (error) {
+    } catch {
       alert('Failed to delete user');
     }
   };
@@ -140,7 +140,7 @@ const AdminDashboard = () => {
       } else {
         alert(data.message);
       }
-    } catch (error) {
+    } catch {
       alert('Failed to delete pitch');
     }
   };

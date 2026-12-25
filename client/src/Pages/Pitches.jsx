@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import { API_ENDPOINTS } from '../config/api';
@@ -30,7 +30,6 @@ const Pitches = () => {
   });
 
   const categories = ['all', 'Technology', 'Healthcare', 'Education', 'Finance', 'E-commerce', 'Food & Beverage', 'Entertainment', 'Other'];
-  const sortOptions = ['createdAt', 'targetAmount', 'raisedAmount'];
 
   // Get user role from localStorage
   useEffect(() => {
@@ -39,7 +38,7 @@ const Pitches = () => {
   }, []);
 
   // Fetch pitches from backend
-  const fetchPitches = async () => {
+  const fetchPitches = useCallback(async () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('token');
@@ -63,11 +62,11 @@ const Pitches = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [sortBy, filterBy]);
 
   useEffect(() => {
     fetchPitches();
-  }, [sortBy, filterBy]);
+  }, [fetchPitches]);
 
   const getProgressPercentage = (raised, target) => {
     return Math.min((raised / target) * 100, 100);
