@@ -5,7 +5,7 @@ A Node.js + Express backend for PitchZone - Virtual Shark Tank Experience.
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js (v14 or higher)
+- Node.js (24 LTS)
 - MongoDB Atlas account or local MongoDB
 - npm or yarn
 
@@ -13,12 +13,13 @@ A Node.js + Express backend for PitchZone - Virtual Shark Tank Experience.
 
 1. **Clone and navigate to server directory**
 ```bash
-cd server
+git clone https://github.com/nayanchellani/PitchZone.git
+cd PitchZone/server
 ```
 
 2. **Install dependencies**
 ```bash
-npm install
+npm ci
 ```
 
 3. **Set up environment variables**
@@ -26,10 +27,10 @@ npm install
 cp .env.example .env
 ```
 
-Edit `.env` file with your actual values:
+Use a unique random JWT_SECRET as described in [deployment](../DEPLOYMENT.md).
 ```env
 MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/pitchzone
-JWT_SECRET=your_super_secret_jwt_key_here
+JWT_SECRET=
 PORT=5000
 NODE_ENV=development
 ```

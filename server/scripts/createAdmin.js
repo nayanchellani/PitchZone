@@ -7,6 +7,10 @@ dotenv.config();
 
 const createAdminUser = async () => {
   try {
+    const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+    if (!ADMIN_EMAIL?.trim() || !ADMIN_PASSWORD || ADMIN_PASSWORD.length < 16) {
+      throw new Error('Set ADMIN_EMAIL and a unique ADMIN_PASSWORD of at least 16 characters.');
+    }
     // Connect to MongoDB
     await mongoose.connect(process.env.MONGO_URI);
     console.log('Connected to MongoDB');
@@ -24,26 +28,22 @@ const createAdminUser = async () => {
     // Create admin user
     const adminUser = new User({
       username: 'admin',
-      email: 'admin@pitchzone.com',
-      password: 'admin123',
+      email: ADMIN_EMAIL.trim(),
+      password: ADMIN_PASSWORD,
       role: 'admin',
       fullName: 'System Administrator'
     });
 
     await adminUser.save();
-    
-    console.log('✅ Admin user created successfully!');
-    console.log('📧 Email: admin@pitchzone.com');
-    console.log('🔑 Password: admin123');
-    console.log('⚠️  Please change the password after first login!');
-    
+    console.log('Admin created.');
   } catch (error) {
+    process.exitCode = 1;
     console.error('❌ Error creating admin user:', error.message);
   } finally {
     // Close database connection
     await mongoose.connection.close();
     console.log('Database connection closed');
-    process.exit(0);
+
   }
 };
 

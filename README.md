@@ -32,34 +32,34 @@ A full-stack web application where entrepreneurs can pitch their ideas and inves
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js (24 LTS)
 - MongoDB (local or Atlas)
 - Git
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd pitchzone
+git clone https://github.com/nayanchellani/PitchZone.git
+cd PitchZone
 ```
 
 ### 2. Backend Setup
 
 ```bash
 cd server
-npm install
+npm ci
 ```
 
-Create `.env` file in server directory:
+Create `server/.env` and fill JWT_SECRET with a random secret before starting. See [deployment and tests](DEPLOYMENT.md).
 
 ```env
 MONGO_URI=mongodb://localhost:27017/pitchzone
-JWT_SECRET=your_super_secret_jwt_key_here
+JWT_SECRET=
 PORT=5000
 NODE_ENV=development
 ```
 
-Create admin user:
+Optional: follow [administrator setup](ADMIN_CREDENTIALS.md) to supply credentials first.
 
 ```bash
 npm run create-admin
@@ -73,9 +73,11 @@ npm run dev
 
 ### 3. Frontend Setup
 
+In a second terminal at the repository root:
+
 ```bash
 cd client
-npm install
+npm ci
 npm run dev
 ```
 
@@ -83,7 +85,7 @@ npm run dev
 
 - **Frontend**: http://localhost:5173
 - **Backend API**: http://localhost:5000
-- **Admin Panel**: Login with admin@pitchzone.com / admin123
+- **Admin panel**: sign in with the administrator account you created.
 
 ## 📱 Usage
 
@@ -210,10 +212,10 @@ pitchzone/
 
 ```env
 MONGO_URI=mongodb://localhost:27017/pitchzone
-JWT_SECRET=your_super_secret_jwt_key_here
+JWT_SECRET=
 PORT=5000
 NODE_ENV=development
-FRONTEND_URL=http://localhost:3000
+FRONTEND_URL=http://localhost:5173
 ```
 
 ## 🤝 Contributing
